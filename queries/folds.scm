@@ -1,3 +1,5 @@
+; Adapted from nvim-treesitter for Cython and modified. Apache-2.0, see ../LICENSE-Apache-2.0. ~keep
+
 [
   (function_definition)
   (class_definition)

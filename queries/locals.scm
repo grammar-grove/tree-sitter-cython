@@ -1,3 +1,5 @@
+; Adapted from nvim-treesitter for Cython and modified. Apache-2.0, see ../LICENSE-Apache-2.0. ~keep
+
 ; Program structure
 (module) @local.scope
 
