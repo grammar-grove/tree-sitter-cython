@@ -16,7 +16,7 @@
     }
   ],
   "metadata": {
-    "version": "0.1.1",
+    "version": "0.2.0",
     "license": "Apache-2.0 AND MIT",
     "description": "Cython grammar for tree-sitter, based on tree-sitter-python",
     "authors": [
