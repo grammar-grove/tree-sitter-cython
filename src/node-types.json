@@ -4771,6 +4771,10 @@
         {
           "type": "memory_view_index",
           "named": true
+        },
+        {
+          "type": "none",
+          "named": true
         }
       ]
     }

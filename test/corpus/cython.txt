@@ -3133,3 +3133,68 @@ ctypedef struct npy_datetimestruct:
           (c_identifier
             (identifier))
           (identifier))))))
+
+================================================================================
+Attribute named as
+================================================================================
+
+dts.as = 0
+
+--------------------------------------------------------------------------------
+
+(module
+  (assignment
+    (attribute
+      (identifier)
+      (identifier))
+    (integer)))
+
+================================================================================
+None as a type argument
+================================================================================
+
+def f(Union[int, None] i):
+    pass
+
+--------------------------------------------------------------------------------
+
+(module
+  (function_definition
+    (identifier)
+    (parameters
+      (typed_parameter
+        (c_type
+          (identifier)
+          (type_modifier
+            (type_index
+              (c_type
+                (int_type))
+              (none))))
+        (identifier)))
+    (block
+      (pass_statement))))
+
+================================================================================
+None first among type arguments
+================================================================================
+
+def f(Union[None, float] x):
+    pass
+
+--------------------------------------------------------------------------------
+
+(module
+  (function_definition
+    (identifier)
+    (parameters
+      (typed_parameter
+        (c_type
+          (identifier)
+          (type_modifier
+            (type_index
+              (none)
+              (c_type
+                (identifier)))))
+        (identifier)))
+    (block
+      (pass_statement))))

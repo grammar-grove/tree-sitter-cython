@@ -17,6 +17,7 @@ const PREC = {
   c_type: 1,
   gil_spec_exception_value: 1,
   unary: 20,
+  call: 23,
   new: 23,
   cast: 24,
 };
@@ -391,18 +392,15 @@ module.exports = grammar(Python, {
         seq($.type_index, repeat(seq(".", $.identifier, optional($.type_index)))),
       ),
 
-    type_index: ($) =>
-      seq(
-        "[",
-        optional(
-          choice(
-            $.expression,
-            commaSep1(seq($.c_type, optional(seq("=", $.expression)))),
-            commaSep1($.memory_view_index),
-          ),
-        ),
-        "]",
-      ),
+    type_index: ($) => seq("[", optional(choice($.expression, $._type_arguments, commaSep1($.memory_view_index))), "]"),
+
+    // `None` is a reserved word, so `Union[None, float]` needs it named; a lone `[None]` is an expression. ~keep
+    _type_arguments: ($) => {
+      const type = seq($.c_type, optional(seq("=", $.expression)));
+      const next = repeat1(seq(",", choice(type, $.none)));
+      return choice(seq(type, optional(next)), seq($.none, next));
+    },
+
     memory_view_index: ($) => seq(":", optional($.expression), optional(seq(":", optional($.expression)))),
 
     ctypedef_statement: ($) =>
@@ -585,6 +583,17 @@ module.exports = grammar(Python, {
     expression: ($, original) => choice(original, $.new_expression),
 
     primary_expression: ($, original) => choice(original, $.cast_expression, $.sizeof_expression),
+
+    // numpy and pandas read a C field named `as`, which Python reserves. ~keep
+    attribute: ($) =>
+      prec(
+        PREC.call,
+        seq(
+          field("object", $.primary_expression),
+          ".",
+          field("attribute", choice($.identifier, alias("as", $.identifier))),
+        ),
+      ),
 
     new_expression: ($) => prec(PREC.new, seq("new", $.c_type, $.argument_list)),
 

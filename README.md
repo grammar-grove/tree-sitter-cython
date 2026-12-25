@@ -28,7 +28,8 @@ pins it by commit. Versions are GitHub tags and releases; it is not published to
 - A function type as a template argument (`function[double(double) noexcept]`) does not parse.
 - A parenthesized C type as a declared type (`cdef (PyObject*) x`, `cpdef (char*) f()`) does not parse.
 - In a `cpdef` or `cdef` signature, an annotation is read as a C type, so `u: tuple | None = ()` does not parse.
-- Python keywords are reserved: a C name such as `as` parses only after the first name of an extern declaration.
+- Python keywords are reserved: a C name such as `as` parses only as an attribute or after the first name of an extern
+  declaration.
 - Cython template files (`{{name}}` placeholders) are not Cython and do not parse.
 - Python syntax follows [Grammar Grove's tree-sitter-python](https://github.com/grammar-grove/tree-sitter-python) and
   shares its limitations.
