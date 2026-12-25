@@ -1,15 +1,14 @@
 {
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
   "grammars": [
     {
       "name": "cython",
       "camelcase": "Cython",
+      "title": "Cython",
       "scope": "source.cython",
-      "path": ".",
-      "file-types": [
-        "pyx",
-        "pxd",
-        "pxi"
-      ],
+      "file-types": ["pyx", "pxd", "pxi"],
+      "injection-regex": "^cython$",
+      "class-name": "TreeSitterCython",
       "highlights": "queries/highlights.scm",
       "injections": "queries/injections.scm",
       "locals": "queries/locals.scm",
@@ -17,19 +16,19 @@
     }
   ],
   "metadata": {
-    "version": "1.2.0",
-    "license": "MIT",
-    "description": "cython grammar for tree-sitter",
+    "version": "0.1.0",
+    "license": "Apache-2.0 AND MIT",
+    "description": "Cython grammar for tree-sitter, based on tree-sitter-python",
+    "authors": [
+      {
+        "name": "Amaan Qureshi"
+      },
+      {
+        "name": "Maddison Hellstrom"
+      }
+    ],
     "links": {
-      "repository": "https://github.com/tree-sitter-grammars/tree-sitter-python"
+      "repository": "https://github.com/grammar-grove/tree-sitter-cython"
     }
-  },
-  "bindings": {
-    "c": true,
-    "go": true,
-    "node": true,
-    "python": true,
-    "rust": true,
-    "swift": true
   }
 }

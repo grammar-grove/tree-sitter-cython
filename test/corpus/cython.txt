@@ -170,18 +170,16 @@ cdef class MyClass:
                   (int_type))
                 (identifier)))
             (block
-              (expression_statement
-                (assignment
-                  (attribute
-                    (identifier)
-                    (identifier))
-                  (identifier)))
-              (expression_statement
-                (assignment
-                  (attribute
-                    (identifier)
-                    (identifier))
-                  (identifier)))))
+              (assignment
+                (attribute
+                  (identifier)
+                  (identifier))
+                (identifier))
+              (assignment
+                (attribute
+                  (identifier)
+                  (identifier))
+                (identifier))))
           (cdef_statement
             (cvar_def
               (maybe_typed_name
@@ -237,16 +235,15 @@ cpdef int fibonacci(int n):
                 (argument_list
                   (identifier))))
             (block
-              (expression_statement
-                (assignment
-                  (pattern_list
+              (assignment
+                (pattern_list
+                  (identifier)
+                  (identifier))
+                (expression_list
+                  (identifier)
+                  (binary_operator
                     (identifier)
-                    (identifier))
-                  (expression_list
-                    (identifier)
-                    (binary_operator
-                      (identifier)
-                      (identifier)))))))
+                    (identifier))))))
           (return_statement
             (identifier)))))))
 
@@ -1011,9 +1008,7 @@ cdef cppclass SomeClass[U, V, W=*]:
             (template_param
               (identifier)
               (template_default)))
-          (cvar_def
-            (maybe_typed_name
-              (identifier))))))))
+          (pass_statement))))))
 
 =====================================
 Declaration of a C function pointer variable
@@ -1054,13 +1049,12 @@ i = sizeof(j + k)
         (identifier))
       (identifier)
       (identifier)))
-  (expression_statement
-    (assignment
-      (identifier)
-      (sizeof_expression
-        (binary_operator
-          (identifier)
-          (identifier))))))
+  (assignment
+    (identifier)
+    (sizeof_expression
+      (binary_operator
+        (identifier)
+        (identifier)))))
 
 =====================================
 sizeof() with function argument
@@ -1083,12 +1077,11 @@ sizeof(Spam (*)())
               (c_type
                 (int_type))
               (identifier)))))))
-  (expression_statement
-    (sizeof_expression
-      (c_function_argument_type
-        (c_type
-          (identifier))
-        (c_parameters)))))
+  (sizeof_expression
+    (c_function_argument_type
+      (c_type
+        (identifier))
+      (c_parameters))))
 
 =====================================
 Function definition with function argument
@@ -1200,16 +1193,14 @@ c'literal'
 ---
 
 (module
-  (expression_statement
-    (string
-      (string_start)
-      (string_content)
-      (string_end)))
-  (expression_statement
-    (string
-      (string_start)
-      (string_content)
-      (string_end))))
+  (docstring
+    (string_start)
+    (string_content)
+    (string_end))
+  (docstring
+    (string_start)
+    (string_content)
+    (string_end)))
 
 =====================================
 Comma-separated expressions in for loops
@@ -1274,9 +1265,7 @@ cdef cppclass X "X":
               (string_start)
               (string_content)
               (string_end)))
-          (cvar_def
-            (maybe_typed_name
-              (identifier))))))))
+          (pass_statement))))))
 
 =====================================
 Function typedef with alias
@@ -1462,7 +1451,7 @@ def func3(x:Tuple[int, float]):
         (type
           (generic_type
             (identifier)
-            (type_parameter
+            (type_parameters
               (type
                 (identifier)))))))
     (block
@@ -1475,7 +1464,7 @@ def func3(x:Tuple[int, float]):
         (type
           (generic_type
             (identifier)
-            (type_parameter
+            (type_parameters
               (type
                 (identifier))
               (type
@@ -2207,8 +2196,8 @@ def fn3(obj):
                 (gil_spec))
               (identifier)))
           arguments: (argument_list
-            (float)
-            (float))))))
+            argument: (float)
+            argument: (float))))))
   (function_definition
     name: (identifier)
     parameters: (parameters
@@ -2227,7 +2216,7 @@ def fn3(obj):
                 (gil_spec))
               (identifier)))
           arguments: (argument_list
-            (integer))))))
+            argument: (integer))))))
   (function_definition
     name: (identifier)
     parameters: (parameters
@@ -2246,7 +2235,7 @@ def fn3(obj):
                 (exception_value))
               (identifier)))
           arguments: (argument_list
-            (integer)))))))
+            argument: (integer)))))))
 
 ================================================================================
 ``not None`` constraint with default value, ``new`` as identifier
@@ -2304,12 +2293,11 @@ def use_new():
           (call
             function: (identifier)
             arguments: (argument_list))))
-      (expression_statement
-        (call
-          function: (attribute
-            object: (identifier)
-            attribute: (identifier))
-          arguments: (argument_list)))
+      (call
+        function: (attribute
+          object: (identifier)
+          attribute: (identifier))
+        arguments: (argument_list))
       (return_statement
         (identifier)))))
 
@@ -2548,9 +2536,7 @@ cdef extern from "lib.h":
             (cppclass
               (c_identifier
                 name: (identifier))
-              (cvar_def
-                (maybe_typed_name
-                  name: (identifier))))))
+              (pass_statement))))
         (cdef_type_declaration
           (ctype_declaration
             (cppclass
@@ -2622,9 +2608,7 @@ cdef cppclass StarDefault[T=*]:
               (template_default
                 (c_type
                   (int_type)))))
-          (cvar_def
-            (maybe_typed_name
-              name: (identifier)))))))
+          (pass_statement)))))
   (cdef_statement
     (cdef_type_declaration
       (ctype_declaration
@@ -2645,9 +2629,7 @@ cdef cppclass StarDefault[T=*]:
             (template_param
               (identifier)
               (template_default)))
-          (cvar_def
-            (maybe_typed_name
-              name: (identifier)))))))
+          (pass_statement)))))
   (cdef_statement
     (cdef_type_declaration
       (ctype_declaration
@@ -2658,9 +2640,7 @@ cdef cppclass StarDefault[T=*]:
             (template_param
               (identifier)
               (template_default)))
-          (cvar_def
-            (maybe_typed_name
-              name: (identifier))))))))
+          (pass_statement))))))
 
 ================================================================================
 Function pointer ctypedef with except and gil clauses
@@ -2766,25 +2746,23 @@ type IntAlias = int
     parameters: (parameters
       (identifier))
     body: (block
-      (expression_statement
-        (assignment
-          left: (pattern_list
-            (identifier)
-            (identifier)
-            (identifier))
-          right: (attribute
-            object: (identifier)
-            attribute: (identifier))))
-      (expression_statement
-        (assignment
-          left: (identifier)
-          right: (attribute
-            object: (identifier)
-            attribute: (identifier))))))
+      (assignment
+        left: (pattern_list
+          (identifier)
+          (identifier)
+          (identifier))
+        right: (attribute
+          object: (identifier)
+          attribute: (identifier)))
+      (assignment
+        left: (identifier)
+        right: (attribute
+          object: (identifier)
+          attribute: (identifier)))))
   (type_alias_statement
-    (type
-      (identifier))
-    (type
+    left: (type
+      type: (identifier))
+    right: (type
       (identifier))))
 
 ================================================================================
@@ -2875,3 +2853,283 @@ ctypedef public char* (*F3)(const char*)
           (type_qualifier)
           type: (int_type)
           (type_modifier))))))
+
+================================================================================
+Conversion operator
+================================================================================
+
+cdef extern from "<memory>" namespace "std":
+    cdef cppclass shared_ptr[T]:
+        bool operator bool()
+
+--------------------------------------------------------------------------------
+
+(module
+  (cdef_statement
+    (extern_block
+      (string
+        (string_start)
+        (string_content)
+        (string_end))
+      (string
+        (string_start)
+        (string_content)
+        (string_end))
+      (extern_suite
+        (cdef_type_declaration
+          (ctype_declaration
+            (cppclass
+              (c_identifier
+                (identifier))
+              (template_params
+                (template_param
+                  (identifier)))
+              (cvar_def
+                (maybe_typed_name
+                  (identifier)
+                  (operator_name))
+                (c_function_definition
+                  (c_parameters))))))))))
+
+================================================================================
+Enum with pass, trailing comma and docstring
+================================================================================
+
+cdef enum flat: pass
+
+cdef extern from "sys/mman.h":
+    enum: MADV_MERGEABLE,
+    enum: MADV_UNMERGEABLE
+
+cpdef enum class Fruit:
+    """Docstring."""
+    Apple
+
+--------------------------------------------------------------------------------
+
+(module
+  (cdef_statement
+    (cdef_type_declaration
+      (ctype_declaration
+        (enum
+          (identifier)
+          (pass_statement)))))
+  (cdef_statement
+    (extern_block
+      (string
+        (string_start)
+        (string_content)
+        (string_end))
+      (extern_suite
+        (cdef_type_declaration
+          (ctype_declaration
+            (enum
+              (c_identifier
+                (identifier)))))
+        (cdef_type_declaration
+          (ctype_declaration
+            (enum
+              (c_identifier
+                (identifier))))))))
+  (cdef_statement
+    (cdef_type_declaration
+      (ctype_declaration
+        (enum
+          (identifier)
+          (enum_block
+            (docstring
+              (string_start)
+              (string_content)
+              (string_end))
+            (c_identifier
+              (identifier))))))))
+
+================================================================================
+Public cppclass with docstring
+================================================================================
+
+cdef public cppclass Holder(Base):
+    """Docstring."""
+    object o
+
+--------------------------------------------------------------------------------
+
+(module
+  (cdef_statement
+    (cdef_type_declaration
+      (ctype_declaration
+        (cppclass
+          (storageclass)
+          (c_identifier
+            (identifier))
+          (c_type
+            (identifier))
+          (docstring
+            (string_start)
+            (string_content)
+            (string_end))
+          (cvar_def
+            (maybe_typed_name
+              (identifier)
+              (identifier))))))))
+
+================================================================================
+Restrict pointers
+================================================================================
+
+cdef void add(const int * restrict a, int *restrict b):
+    pass
+
+--------------------------------------------------------------------------------
+
+(module
+  (cdef_statement
+    (cvar_def
+      (maybe_typed_name
+        (identifier)
+        (identifier))
+      (c_function_definition
+        (c_parameters
+          (maybe_typed_name
+            (type_qualifier)
+            (int_type)
+            (type_modifier)
+            (identifier))
+          (maybe_typed_name
+            (int_type)
+            (type_modifier)
+            (identifier)))
+        (block
+          (pass_statement))))))
+
+================================================================================
+Function pointer parameter with exception clause
+================================================================================
+
+cdef extern from "x.h":
+    int Py_AtExit(void (*)() noexcept nogil)
+    int visit(int (*)(int) except -1, void*)
+
+--------------------------------------------------------------------------------
+
+(module
+  (cdef_statement
+    (extern_block
+      (string
+        (string_start)
+        (string_content)
+        (string_end))
+      (extern_suite
+        (cvar_decl
+          (c_type
+            (int_type))
+          (c_name
+            (identifier))
+          (c_function_definition
+            (c_parameters
+              (c_function_argument_type
+                (c_type
+                  (identifier))
+                (c_parameters)
+                (exception_value)
+                (gil_spec)))))
+        (cvar_decl
+          (c_type
+            (int_type))
+          (c_name
+            (identifier))
+          (c_function_definition
+            (c_parameters
+              (c_function_argument_type
+                (c_type
+                  (int_type))
+                (c_parameters
+                  (maybe_typed_name
+                    (int_type)))
+                (exception_value
+                  (unary_operator
+                    (integer))))
+              (maybe_typed_name
+                (identifier)
+                (type_modifier)))))))))
+
+================================================================================
+Pointer declarators after the first in extern blocks
+================================================================================
+
+cdef extern from "stdio.h":
+    FILE *stdin, *stdout, *stderr
+
+--------------------------------------------------------------------------------
+
+(module
+  (cdef_statement
+    (extern_block
+      (string
+        (string_start)
+        (string_content)
+        (string_end))
+      (extern_suite
+        (cvar_decl
+          (c_type
+            (identifier)
+            (type_modifier))
+          (identifier)
+          (type_modifier)
+          (c_identifier
+            (identifier))
+          (type_modifier)
+          (c_identifier
+            (identifier)))))))
+
+================================================================================
+Redundant cdef inside a cdef block
+================================================================================
+
+cdef class Loop:
+    cdef:
+        object _last_error
+        cdef object __weakref__
+
+--------------------------------------------------------------------------------
+
+(module
+  (cdef_statement
+    (cdef_type_declaration
+      (class_definition
+        (identifier)
+        (block
+          (cdef_statement
+            (cdef_definition_block
+              (cvar_def
+                (maybe_typed_name
+                  (identifier)
+                  (identifier)))
+              (cdef_statement
+                (cvar_def
+                  (maybe_typed_name
+                    (identifier)
+                    (identifier)))))))))))
+
+================================================================================
+C field named as
+================================================================================
+
+ctypedef struct npy_datetimestruct:
+    int32_t us, ps, as
+
+--------------------------------------------------------------------------------
+
+(module
+  (ctypedef_statement
+    (struct
+      (c_identifier
+        (identifier))
+      (struct_suite
+        (cvar_decl
+          (c_type
+            (identifier))
+          (identifier)
+          (c_identifier
+            (identifier))
+          (identifier))))))

@@ -6,23 +6,26 @@ for i from 0 <= i < 10:
 
 
 ---
-(module                   
-  (for_statement             
-    (for_from_loop     
-      (identifier)                               
-      (integer)                                                                                                                                                                                                  
-      (for_from_relation)                                                                             
+
+(module
+  (for_statement
+    (for_from_loop
+      (identifier)
+      (integer)
+      (for_from_relation)
       (identifier)
       (for_from_relation)
       (integer))
     (block
       (pass_statement))))
+
 =====================================
 For from loop with increment
 =====================================
 for c from 0 <= c < 10 by .5:
   pass
 ---
+
 (module
   (for_statement
     (for_from_loop
@@ -35,6 +38,7 @@ for c from 0 <= c < 10 by .5:
       (float))
     (block
       (pass_statement))))
+
 =====================================
 For from loop with identifier bound
 =====================================
@@ -53,15 +57,14 @@ for i from 0 <= i < 5+5 by get_step():
 for i from k * 42 <= i <= j / 18:
   pass
 ---
+
 (module
-  (expression_statement
-    (assignment
-      (identifier)
-      (integer)))
-  (expression_statement
-    (assignment
-      (identifier)
-      (integer)))
+  (assignment
+    (identifier)
+    (integer))
+  (assignment
+    (identifier)
+    (integer))
   (for_statement
     (for_from_loop
       (identifier)
@@ -112,12 +115,14 @@ for i from k * 42 <= i <= j / 18:
         (integer)))
     (block
       (pass_statement))))
+
 =====================================
 For from with decrement
 =====================================
 for k from 10 > k > 0:
   pass
 ---
+
 (module
   (for_statement
     (for_from_loop
@@ -129,12 +134,14 @@ for k from 10 > k > 0:
       (integer))
     (block
       (pass_statement))))
+
 =====================================
 For from with leq bounds
 =====================================
 for i from 0 <= i <= n:
   pass
 ---
+
 (module
   (for_statement
     (for_from_loop
@@ -146,6 +153,7 @@ for i from 0 <= i <= n:
       (identifier))
     (block
       (pass_statement))))
+
 =====================================
 For from comprehension
 =====================================
@@ -155,63 +163,59 @@ b = list(range(10))
 {i:b[i] for i from 0 <= i < 5}
 [b[i] for 0 <= i < 5]
 ---
+
 (module
-  (expression_statement
-    (assignment
+  (assignment
+    (identifier)
+    (call
       (identifier)
-      (call
-        (identifier)
-        (argument_list
-          (call
-            (identifier)
-            (argument_list
-              (integer)))))))
-  (expression_statement
-    (list_comprehension
-      (subscript
-        (identifier)
-        (identifier))
-      (for_from_loop
-        (identifier)
-        (integer)
-        (for_from_relation)
-        (identifier)
-        (for_from_relation)
-        (integer))))
-  (expression_statement
-    (set_comprehension
-      (subscript
-        (identifier)
-        (identifier))
-      (for_from_loop
-        (identifier)
-        (integer)
-        (for_from_relation)
-        (identifier)
-        (for_from_relation)
-        (integer))))
-  (expression_statement
-    (dictionary_comprehension
-      (pair
-        (identifier)
-        (subscript
+      (argument_list
+        (call
           (identifier)
-          (identifier)))
-      (for_from_loop
-        (identifier)
-        (integer)
-        (for_from_relation)
-        (identifier)
-        (for_from_relation)
-        (integer))))
-  (expression_statement
-    (list_comprehension
+          (argument_list
+            (integer))))))
+  (list_comprehension
+    (subscript
+      (identifier)
+      (identifier))
+    (for_from_loop
+      (identifier)
+      (integer)
+      (for_from_relation)
+      (identifier)
+      (for_from_relation)
+      (integer)))
+  (set_comprehension
+    (subscript
+      (identifier)
+      (identifier))
+    (for_from_loop
+      (identifier)
+      (integer)
+      (for_from_relation)
+      (identifier)
+      (for_from_relation)
+      (integer)))
+  (dictionary_comprehension
+    (pair
+      (identifier)
       (subscript
         (identifier)
-        (identifier))
-      (for_from_loop
-        (integer)
-        (for_from_relation)
-        (identifier)
-        (for_from_relation)
-        (integer)))))
+        (identifier)))
+    (for_from_loop
+      (identifier)
+      (integer)
+      (for_from_relation)
+      (identifier)
+      (for_from_relation)
+      (integer)))
+  (list_comprehension
+    (subscript
+      (identifier)
+      (identifier))
+    (for_from_loop
+      (integer)
+      (for_from_relation)
+      (identifier)
+      (for_from_relation)
+      (integer))))

@@ -202,17 +202,15 @@ b + c
 --------------------------------------------------------------------------------
 
 (module
-  (expression_statement
+  (identifier)
+  (binary_operator
+    (identifier)
     (identifier))
-  (expression_statement
-    (binary_operator
-      (identifier)
-      (identifier)))
-  (expression_statement
+  (tuple_expression
     (integer)
     (integer)
     (integer))
-  (expression_statement
+  (tuple_expression
     (integer)
     (integer)
     (integer)))
@@ -290,10 +288,8 @@ if a:
   (if_statement
     condition: (identifier)
     consequence: (block
-      (expression_statement
-        (identifier))
-      (expression_statement
-        (identifier)))))
+      (identifier)
+      (identifier))))
 
 ================================================================================
 If else statements
@@ -321,38 +317,30 @@ if a: b; c
   (if_statement
     condition: (identifier)
     consequence: (block
-      (expression_statement
-        (identifier)))
+      (identifier))
     alternative: (elif_clause
       condition: (identifier)
       consequence: (block
-        (expression_statement
-          (identifier))))
-    alternative: (else_clause
-      body: (block
-        (expression_statement
-          (identifier)))))
-  (if_statement
-    condition: (identifier)
-    consequence: (block
-      (expression_statement
         (identifier)))
     alternative: (else_clause
       body: (block
-        (expression_statement
-          (identifier)))))
-  (if_statement
-    condition: (identifier)
-    consequence: (block
-      (expression_statement
         (identifier))))
   (if_statement
     condition: (identifier)
     consequence: (block
-      (expression_statement
-        (identifier))
-      (expression_statement
-        (identifier)))))
+      (identifier))
+    alternative: (else_clause
+      body: (block
+        (identifier))))
+  (if_statement
+    condition: (identifier)
+    consequence: (block
+      (identifier)))
+  (if_statement
+    condition: (identifier)
+    consequence: (block
+      (identifier)
+      (identifier))))
 
 ================================================================================
 Nested if statements
@@ -375,17 +363,14 @@ g
       (if_statement
         condition: (identifier)
         consequence: (block
-          (expression_statement
-            (identifier)))
+          (identifier))
         alternative: (else_clause
           body: (block
             (if_statement
               condition: (identifier)
               consequence: (block
-                (expression_statement
-                  (identifier)))))))))
-  (expression_statement
-    (identifier)))
+                (identifier))))))))
+  (identifier))
 
 ================================================================================
 While statements
@@ -406,19 +391,15 @@ else:
   (while_statement
     condition: (identifier)
     body: (block
-      (expression_statement
-        (identifier))))
+      (identifier)))
   (while_statement
     condition: (identifier)
     body: (block
-      (expression_statement
-        (identifier)))
+      (identifier))
     alternative: (else_clause
       body: (block
-        (expression_statement
-          (identifier))
-        (expression_statement
-          (identifier))))))
+        (identifier)
+        (identifier)))))
 
 ================================================================================
 Try statements
@@ -461,75 +442,60 @@ finally:
 (module
   (try_statement
     body: (block
-      (expression_statement
+      (identifier))
+    (except_clause
+      value: (identifier)
+      (block
         (identifier)))
     (except_clause
-      (identifier)
-      (block
-        (expression_statement
-          (identifier))))
-    (except_clause
-      (as_pattern
+      value: (as_pattern
         (identifier)
         alias: (as_pattern_target
           (identifier)))
       (block
-        (expression_statement
-          (identifier))))
-    (except_clause
-      (identifier)
-      (identifier)
-      (block
-        (expression_statement
-          (identifier))))
-    (except_clause
-      (block
-        (expression_statement
-          (identifier)))))
-  (try_statement
-    body: (block
-      (expression_statement
         (identifier)))
     (except_clause
-      (identifier)
+      value: (identifier)
+      value: (identifier)
       (block
-        (expression_statement
-          (identifier))
-        (expression_statement
-          (identifier))))
+        (identifier)))
+    (except_clause
+      (block
+        (identifier))))
+  (try_statement
+    body: (block
+      (identifier))
+    (except_clause
+      value: (identifier)
+      (block
+        (identifier)
+        (identifier)))
     (else_clause
       body: (block
-        (expression_statement
-          (identifier))))
+        (identifier)))
     (finally_clause
       (block
-        (expression_statement
-          (identifier)))))
+        (identifier))))
   (try_statement
     body: (block
-      (expression_statement
+      (identifier))
+    (except_group_clause
+      value: (identifier)
+      (block
         (identifier)))
     (except_group_clause
-      (identifier)
-      (block
-        (expression_statement
-          (identifier))))
-    (except_group_clause
-      (as_pattern
+      value: (as_pattern
         (identifier)
         alias: (as_pattern_target
           (identifier)))
       (block
-        (expression_statement
-          (identifier))))
+        (identifier)))
     (else_clause
       body: (block
-        (expression_statement
-          (identifier))))
+        (identifier)))
     (finally_clause
       (block
-        (expression_statement
-          (identifier))))))
+        (identifier)))))
 
 ================================================================================
 With statements
@@ -556,8 +522,7 @@ with e as f, g as h,:
           (as_pattern_target
             (identifier)))))
     (block
-      (expression_statement
-        (identifier))))
+      (identifier)))
   (with_statement
     (with_clause
       (with_item
@@ -583,8 +548,7 @@ with e as f, g as h,:
           (as_pattern_target
             (identifier)))))
     (block
-      (expression_statement
-        (identifier))))
+      (identifier)))
   (with_statement
     (with_clause
       (with_item
@@ -598,8 +562,7 @@ with e as f, g as h,:
           (as_pattern_target
             (identifier)))))
     (block
-      (expression_statement
-        (identifier)))))
+      (identifier))))
 
 ================================================================================
 Empty blocks
@@ -660,8 +623,7 @@ class A(B, C):
         (identifier)
         (parameters)
         (block
-          (expression_statement
-            (identifier)))))))
+          (identifier))))))
 
 ================================================================================
 Decorated definitions
@@ -711,8 +673,7 @@ def spam():
             (identifier)
             (parameters)
             (block
-              (expression_statement
-                (identifier)))))
+              (identifier))))
         (decorated_definition
           (decorator
             (call
@@ -722,8 +683,7 @@ def spam():
             (identifier)
             (parameters)
             (block
-              (expression_statement
-                (identifier))))))))
+              (identifier)))))))
   (decorated_definition
     (decorator
       (attribute
@@ -737,8 +697,7 @@ def spam():
       (identifier)
       (parameters)
       (block
-        (expression_statement
-          (ellipsis))))))
+        (ellipsis)))))
 
 ================================================================================
 Raise statements
@@ -812,11 +771,9 @@ if a:
     (comment)
     (comment)
     (block
-      (expression_statement
-        (identifier))
+      (identifier)
       (comment)
-      (expression_statement
-        (identifier)))))
+      (identifier))))
 
 ================================================================================
 Comments after dedents
@@ -834,11 +791,9 @@ c
   (if_statement
     (identifier)
     (block
-      (expression_statement
-        (identifier))))
+      (identifier)))
   (comment)
-  (expression_statement
-    (identifier)))
+  (identifier))
 
 ================================================================================
 Comments at the ends of indented blocks
@@ -867,15 +822,13 @@ def a():
   (if_statement
     (identifier)
     (block
-      (expression_statement
-        (identifier))
+      (identifier)
       (comment)
       (comment)))
   (if_statement
     (identifier)
     (block
-      (expression_statement
-        (identifier))
+      (identifier)
       (comment)
       (comment)))
   (function_definition
@@ -885,11 +838,9 @@ def a():
       (if_statement
         (identifier)
         (block
-          (expression_statement
-            (identifier))
+          (identifier)
           (comment)))
-      (expression_statement
-        (identifier))
+      (identifier)
       (comment)))
   (comment))
 
@@ -956,13 +907,12 @@ exec func in {}
       (string_end))
     (identifier)
     (identifier))
-  (expression_statement
-    (assignment
-      (identifier)
-      (string
-        (string_start)
-        (string_content)
-        (string_end))))
+  (assignment
+    (identifier)
+    (string
+      (string_start)
+      (string_content)
+      (string_end)))
   (exec_statement
     (identifier)
     (dictionary)))
@@ -994,26 +944,22 @@ if a:
   (if_statement
     (identifier)
     (block
-      (expression_statement
-        (call
-          (identifier)
-          (argument_list)))
-      (expression_statement
-        (call
-          (identifier)
-          (argument_list)))
+      (call
+        (identifier)
+        (argument_list))
+      (call
+        (identifier)
+        (argument_list))
       (function_definition
         (identifier)
         (parameters)
         (block
-          (expression_statement
-            (call
-              (identifier)
-              (argument_list)))))
-      (expression_statement
-        (call
-          (identifier)
-          (argument_list))))))
+          (call
+            (identifier)
+            (argument_list))))
+      (call
+        (identifier)
+        (argument_list)))))
 
 ================================================================================
 Escaped newline
@@ -1025,23 +971,22 @@ or len("aa")
 --------------------------------------------------------------------------------
 
 (module
-  (expression_statement
-    (boolean_operator
-      (call
-        (identifier)
-        (argument_list
-          (string
-            (string_start)
-            (string_content)
-            (string_end))))
-      (line_continuation)
-      (call
-        (identifier)
-        (argument_list
-          (string
-            (string_start)
-            (string_content)
-            (string_end)))))))
+  (boolean_operator
+    (call
+      (identifier)
+      (argument_list
+        (string
+          (string_start)
+          (string_content)
+          (string_end))))
+    (line_continuation)
+    (call
+      (identifier)
+      (argument_list
+        (string
+          (string_start)
+          (string_content)
+          (string_end))))))
 
 ================================================================================
 Statements with semicolons
@@ -1054,16 +999,11 @@ foo; bar;
 --------------------------------------------------------------------------------
 
 (module
-  (expression_statement
-    (identifier))
-  (expression_statement
-    (identifier))
-  (expression_statement
-    (identifier))
-  (expression_statement
-    (identifier))
-  (expression_statement
-    (identifier)))
+  (identifier)
+  (identifier)
+  (identifier)
+  (identifier)
+  (identifier))
 
 ================================================================================
 Type Alias Statements
@@ -1085,7 +1025,7 @@ type IntOrStrSequence[T: (int, str)] = Sequence[T]  # TypeVar with constraints
     (type
       (generic_type
         (identifier)
-        (type_parameter
+        (type_parameters
           (type
             (identifier))
           (type
@@ -1094,13 +1034,13 @@ type IntOrStrSequence[T: (int, str)] = Sequence[T]  # TypeVar with constraints
     (type
       (generic_type
         (identifier)
-        (type_parameter
+        (type_parameters
           (type
             (identifier)))))
     (type
       (generic_type
         (identifier)
-        (type_parameter
+        (type_parameters
           (type
             (identifier))
           (type
@@ -1109,14 +1049,14 @@ type IntOrStrSequence[T: (int, str)] = Sequence[T]  # TypeVar with constraints
     (type
       (generic_type
         (identifier)
-        (type_parameter
+        (type_parameters
           (type
             (splat_type
               (identifier))))))
     (type
       (generic_type
         (identifier)
-        (type_parameter
+        (type_parameters
           (type
             (identifier))
           (type
@@ -1126,14 +1066,14 @@ type IntOrStrSequence[T: (int, str)] = Sequence[T]  # TypeVar with constraints
     (type
       (generic_type
         (identifier)
-        (type_parameter
+        (type_parameters
           (type
             (splat_type
               (identifier))))))
     (type
       (generic_type
         (identifier)
-        (type_parameter
+        (type_parameters
           (type
             (identifier))
           (type
@@ -1144,7 +1084,7 @@ type IntOrStrSequence[T: (int, str)] = Sequence[T]  # TypeVar with constraints
     (type
       (generic_type
         (identifier)
-        (type_parameter
+        (type_parameters
           (type
             (constrained_type
               (type
@@ -1154,7 +1094,7 @@ type IntOrStrSequence[T: (int, str)] = Sequence[T]  # TypeVar with constraints
     (type
       (generic_type
         (identifier)
-        (type_parameter
+        (type_parameters
           (type
             (identifier))))))
   (comment)
@@ -1162,7 +1102,7 @@ type IntOrStrSequence[T: (int, str)] = Sequence[T]  # TypeVar with constraints
     (type
       (generic_type
         (identifier)
-        (type_parameter
+        (type_parameters
           (type
             (constrained_type
               (type
@@ -1174,7 +1114,7 @@ type IntOrStrSequence[T: (int, str)] = Sequence[T]  # TypeVar with constraints
     (type
       (generic_type
         (identifier)
-        (type_parameter
+        (type_parameters
           (type
             (identifier))))))
   (comment))
@@ -1192,7 +1132,7 @@ def more_generic[T, *Ts, **P]():
 (module
   (function_definition
     (identifier)
-    (type_parameter
+    (type_parameters
       (type
         (identifier))
       (type
@@ -1207,7 +1147,7 @@ def more_generic[T, *Ts, **P]():
         (type
           (generic_type
             (identifier)
-            (type_parameter
+            (type_parameters
               (type
                 (identifier))
               (type
@@ -1219,17 +1159,17 @@ def more_generic[T, *Ts, **P]():
         (type
           (generic_type
             (identifier)
-            (type_parameter
+            (type_parameters
               (type
                 (generic_type
                   (identifier)
-                  (type_parameter
+                  (type_parameters
                     (type
                       (identifier))
                     (type
                       (generic_type
                         (identifier)
-                        (type_parameter
+                        (type_parameters
                           (type
                             (identifier))
                           (type
@@ -1238,13 +1178,13 @@ def more_generic[T, *Ts, **P]():
               (type
                 (generic_type
                   (identifier)
-                  (type_parameter
+                  (type_parameters
                     (type
                       (identifier))
                     (type
                       (generic_type
                         (identifier)
-                        (type_parameter
+                        (type_parameters
                           (type
                             (identifier))
                           (type

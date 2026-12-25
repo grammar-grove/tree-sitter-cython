@@ -3,16 +3,14 @@
 
 (class_definition
   body: (block
-    (expression_statement
-      (assignment
-        left: (identifier) @local.definition)))) @local.scope
+    (assignment
+      left: (identifier) @local.definition))) @local.scope
 
 (class_definition
   body: (block
-    (expression_statement
-      (assignment
-        left: (_
-          (identifier) @local.definition))))) @local.scope
+    (assignment
+      left: (_
+        (identifier) @local.definition)))) @local.scope
 
 ; Imports
 (aliased_import
